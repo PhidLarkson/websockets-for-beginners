@@ -1,78 +1,29 @@
-# WebSockets Chat Demo
+# WebSockets for beginners
 
-This is a simple demonstration of a chat application using WebSockets. It allows users to send and receive messages in real-time over a terminal.
+A terminal chat between a server and a client, written twice so you can see what WebSockets do for you.
 
-## Appearance
-![Chat Application Interface](screenshot/image.png)
+![The chat running in two terminals](screenshot/image.png)
 
-The image above shows the interface of the chat application. It's a simple terminal-based interface where users can type their messages and see responses in real-time.
+- `chat/` uses plain sockets. You handle message lengths and partial reads yourself.
+- `asynchronous_test/` does the same with the `websockets` library.
 
-The chat is client to server for this repo
+## Run it
 
-## Installation
+```bash
+git clone https://github.com/PhidLarkson/websockets-for-beginners.git
+cd websockets-for-beginners
+pip install -r requirements.txt
+```
 
-I. To install this project, follow these steps:
+Open two terminals in `chat/` (or `asynchronous_test/`):
 
-    1. Ensure you have Python installed on your system. If not, download and install it from [here](https://www.python.org/downloads/).
+```bash
+python server.py
+python client.py
+```
 
-    2. Install pip if it's not already installed. You can do this by running the following command:
-        ```
-        python get-pip.py
-        ```
-
-    3. Install virtualenv by running:
-        ```
-        pip install virtualenv
-        ```
-
-    4. Create a virtual environment in the project directory:
-        ```
-        virtualenv venv
-        ```
-
-    5. Activate the virtual environment:
-        - On Windows, run:
-            ```
-            venv\Scripts\activate
-            ```
-        - On Unix or MacOS, run:
-            ```
-            source venv/bin/activate
-            ```
-
-II. Clone the repository:
-    ```
-    git clone https://github.com/phidlarkson/websockets-for-beginners.git
-    ```
-
-III. Navigate into the project directory:
-    ```
-    cd websockets-for-beginners
-    ```
-
-IV. Install the dependencies:
-    ```
-    python install -r requirements
-    ```
-
-## Usage
-
-1. Start the server:
-    ```
-    python server.py
-    ```
-
-2. Open another terminal and start the client:
-    ```
-    python client.py
-    ```
-
-3. You can now start chatting by typing messages into the client terminal.
-
-## Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Type in the client, then answer in the server. Type `!e` to quit.
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
+[MIT](LICENSE)

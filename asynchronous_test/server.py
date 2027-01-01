@@ -1,50 +1,28 @@
+# The same chat with real WebSockets. The library handles message lengths for us.
 import asyncio
-from config.config import *
-import blessings
 
-# import relevant libraries
+import websockets
 
-history = []
+HOST, PORT = "127.0.0.1", 5056
 
-async def handle_client(reader, writer):
-    print(f'[NEW CONNECTION] user:{len(asyncio.all_tasks()) - 1} connected.')   # Display the address of the client
-    addr = writer.get_extra_info('peername')
 
-    connected = True
-    while connected:
-        data = await reader.read(100)  # Receive the message
-        msg = data.decode(FORMAT)
-        if msg:
-            msg_length = len(msg)          # Get the length of the message
-            #add to history
-            history.append(msg)  
-            print(f'@{1} | {addr} {msg} \n{msg_length} bytes received\n')  # Display the message
-                 
-            if msg == BREAK:
-                connected = False             # Break the connection   
+async def handle_client(websocket):
+    print("[NEW CONNECTION]")
+    async for message in websocket:
+        print("Client:", message)
+        # input() would freeze everyone else, so it runs in its own thread
+        await websocket.send(await asyncio.to_thread(input, "Say something: "))
+    print("[DISCONNECTED]")
 
-        say_something = input('Say something: ')
-        writer.write(say_something.encode())  # Send a response
-        await writer.drain()
 
-    print("Closing the connection")
-    writer.close()
+async def main():
+    async with websockets.serve(handle_client, HOST, PORT):
+        print(f"[LISTENING] ws://{HOST}:{PORT}")
+        await asyncio.Future()  # run until Ctrl+C
 
-async def start():
-    server = await asyncio.start_server(
-        handle_client, SERVER, PORT)
 
-    addr = server.sockets[0].getsockname()
-    print(f'Serving on {addr}')
-
-    async with server:
-        await server.serve_forever()
-
-try:
-    print(f'[LISTENING] Server is listening on {SERVER}')
-    asyncio.run(start()) # Start the server  
-
-except Exception:
-    print("\nServer is shutting down...")
-    print("Server has been shut down")
-    exit()
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        print("\nServer has been shut down")
